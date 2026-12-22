@@ -105,4 +105,4 @@ The type ranges, spacing, and transition durations are implementation starting p
 
 Use shared primitives and semantic tokens. Run npm run check:design, npm run lint, and npm run typecheck in the frontend. Prune resolved legacy findings with node scripts/check-design.mjs --prune. Approval from the product owner is required for rule and exception changes.
 
-At repository setup, install .github/CODEOWNERS from the provided example with the actual product owner's handle. Require pull requests, Code Owner review, and the SocialSpark design guard status check on the default branch. Dismiss stale approvals and leave contributor and automation accounts out of bypass permissions.
+The repository lists its product owner in .github/CODEOWNERS. Require pull requests, Code Owner review, and the SocialSpark design guard status check on the default branch. Dismiss stale approvals and leave contributor and automation accounts out of bypass permissions.

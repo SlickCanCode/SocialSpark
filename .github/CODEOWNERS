@@ -1,0 +1,10 @@
+# SocialSpark design system ownership.
+/AGENTS.md @SlickCanCode
+/PRODUCT-DESIGN.md @SlickCanCode
+/.github/ @SlickCanCode
+/socialspark-frontend/app/globals.css @SlickCanCode
+/socialspark-frontend/components/ui/ @SlickCanCode
+/socialspark-frontend/scripts/ @SlickCanCode
+/socialspark-frontend/package.json @SlickCanCode
+/socialspark-frontend/package-lock.json @SlickCanCode
+/socialspark-frontend/eslint.config.mjs @SlickCanCode

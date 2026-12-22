@@ -1,6 +1,6 @@
 # SocialSpark launch verification
 
-The backend defaults to production settings. For local H2 development, set `SPRING_PROFILES_ACTIVE=dev` before running the Spring Boot app.
+Use `SPRING_PROFILES_ACTIVE=prod` for deployment. The checkout defaults to the dev profile, which uses local H2 settings. See the [project README](../../README.md) for a local run.
 
 ## Release configuration
 
