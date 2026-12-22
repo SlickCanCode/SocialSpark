@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+:root {
+  --bg-product: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg: var(--bg-product);
+  --card: #ffffff;
+  --ink: #0a0a0a;
+  --mute: #6a6a70;
+  --line: #e8e8e4;
+  --soft: #f0f0ed;
+  --gold: #f6b93b;
+  --up: #17803f;
+  --error: #c4301c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-product: #0b0b0c;
+    --bg-surface: #101012;
+    --card: #151517;
+    --ink: #f4f4f5;
+    --mute: #9a9aa1;
+    --line: #26262a;
+    --soft: #1d1d20;
+    --gold: #f6b93b;
+    --up: #4cd38a;
+    --error: #ff7b66;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-product: #0b0b0c;
+  --bg-surface: #101012;
+  --card: #151517;
+  --ink: #f4f4f5;
+  --mute: #9a9aa1;
+  --line: #26262a;
+  --soft: #1d1d20;
+  --gold: #f6b93b;
+  --up: #4cd38a;
+  --error: #ff7b66;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-product: var(--bg-product);
+  --color-bg-surface: var(--bg-surface);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-gold: var(--gold);
+  --color-up: var(--up);
+  --color-error: var(--error);
+  --color-stage: #050505;
+  --color-hero-dark: #060606;
+  --animate-status-spin: spin 1.2s linear infinite;
+
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-rise: rise 1.3s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-stage-rise: stage-rise 1.4s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-glow: glow-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop-in 0.9s 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-bub-pop: bub-pop 0.7s 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-chip-pop: chip-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-float: float-sm 6s ease-in-out infinite;
+  --animate-float-lg: float-lg 6s ease-in-out infinite;
+  --animate-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-view-in: view-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-sw-in: view-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-question-in: question-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-grow: grow-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fill: fill-bar 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.25s both;
+  --animate-sheet-in: sheet-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-blink: blink 1s steps(2) infinite;
+  --animate-pulse-ring: pulse-ring 1.4s ease-out infinite;
+  --animate-pulse-dot: pulse-dot 1.2s ease-in-out infinite;
+  --animate-path-run: path-run 3.4s linear infinite;
+  --animate-line-pulse: line-pulse 3s linear infinite;
+  --animate-burst: spark-burst 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+:where(dialog)::backdrop {
+  background: color-mix(in srgb, var(--color-stage) 55%, transparent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+}
+
+@keyframes stage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.6);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(10px);
+  }
+}
+
+@keyframes bub-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes chip-pop {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+}
+
+@keyframes float-sm {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes float-lg {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--d, 1) * 20px));
+  }
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes fill-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes path-run {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -718;
+  }
+}
+
+@keyframes line-pulse {
+  from {
+    background-position: 0 -40px;
+  }
+  to {
+    background-position: 0 calc(100% + 40px);
+  }
+}
+
+@keyframes spark-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.3);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x, 0px), var(--y, 0px)) scale(1) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

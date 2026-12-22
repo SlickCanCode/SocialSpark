@@ -1,0 +1,11 @@
+# This template becomes active only when installed as .github/CODEOWNERS.
+# Substitute the product owner's GitHub handle with repository write access.
+/AGENTS.md @PRODUCT_OWNER
+/PRODUCT-DESIGN.md @PRODUCT_OWNER
+/.github/ @PRODUCT_OWNER
+/socialspark-frontend/app/globals.css @PRODUCT_OWNER
+/socialspark-frontend/components/ui/ @PRODUCT_OWNER
+/socialspark-frontend/scripts/ @PRODUCT_OWNER
+/socialspark-frontend/package.json @PRODUCT_OWNER
+/socialspark-frontend/package-lock.json @PRODUCT_OWNER
+/socialspark-frontend/eslint.config.mjs @PRODUCT_OWNER

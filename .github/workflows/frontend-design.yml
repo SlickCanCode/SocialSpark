@@ -1,0 +1,29 @@
+name: Frontend design guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  design-guard:
+    name: SocialSpark design guard
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: socialspark-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: socialspark-frontend/package-lock.json
+      - run: npm ci
+      - run: npm run check:design
+      - run: npm run lint
+      - run: npm run typecheck
