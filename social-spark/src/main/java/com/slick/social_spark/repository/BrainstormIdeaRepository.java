@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface BrainstormIdeaRepository extends JpaRepository<BrainstormIdea, UUID> {
     List<BrainstormIdea> findAllByBrandIdOrderByCreatedAtDesc(UUID brandId);
+    List<BrainstormIdea> findByBrandIdAndStatusNotOrderByCreatedAtDescIdDesc(UUID brandId, IdeaStatus excludedStatus);
     List<BrainstormIdea> findTop3ByBrandIdAndStatusNotOrderByCreatedAtDesc(UUID brandId, IdeaStatus excludedStatus);
     Optional<BrainstormIdea> findByIdAndBrandId(UUID id, UUID brandId);
     long countByBrandId(UUID brandId);

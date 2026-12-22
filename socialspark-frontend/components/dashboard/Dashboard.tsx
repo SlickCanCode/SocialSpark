@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { IdeaGenerator } from '@/components/ideas/IdeaGenerator';
+import { Button } from '@/components/ui/Button';
 import { Shell } from '@/components/shell/Shell';
 import { AvatarPortrait } from '@/components/ui/Avatar';
 import { Icon, type IconName } from '@/components/ui/Icon';
@@ -150,6 +152,7 @@ export function Dashboard({ preview = false }: DashboardProps) {
   const [loadError, setLoadError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [toast, setToast] = useState('');
+  const [generatingIdea, setGeneratingIdea] = useState(false);
   const seenSentRef = useRef(false);
 
   useEffect(() => {
@@ -280,6 +283,20 @@ export function Dashboard({ preview = false }: DashboardProps) {
         <div className="grid grid-cols-2 gap-3 mt-3.5">
           {QUICK_ACTIONS.map(({ label, sub, href, icon, ready }, index) => {
             const isPrimary = index === 0;
+            if (isPrimary) {
+              return (
+                <Button
+                  key={label}
+                  onClick={() => setGeneratingIdea(true)}
+                  className="h-auto min-h-20 rounded-[20px] px-3 py-3.5 text-sm"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gold text-stage">
+                    <Icon name={icon} className="size-6" />
+                  </span>
+                  {label}
+                </Button>
+              );
+            }
             return (
               <Link
                 key={label}
@@ -318,8 +335,7 @@ export function Dashboard({ preview = false }: DashboardProps) {
               Fresh ideas for you
             </h2>
             <Link
-              href="#"
-              onClick={showComingSoon('Ideas')}
+              href={APP_ROUTES.ideas}
               className="text-[14px] text-mute no-underline hover:text-ink"
             >
               See all
@@ -468,6 +484,14 @@ export function Dashboard({ preview = false }: DashboardProps) {
           )}
         </section>
       </div>
+      {generatingIdea && (
+        <IdeaGenerator
+          initialCount={1}
+          onClose={() => setGeneratingIdea(false)}
+          onSaved={() => setAttempt(value => value + 1)}
+          showLibraryLink
+        />
+      )}
       <Toast message={toast} />
     </Shell>
   );

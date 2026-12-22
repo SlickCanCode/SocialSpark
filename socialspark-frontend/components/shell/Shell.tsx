@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { Icon } from '@/components/ui/Icon';
 import { Toast } from '@/components/ui/Toast';
 import { logoutAccount } from '@/lib/api/auth';
+import { showTestData } from '@/lib/dev-mode';
 import { APP_ROUTES, NAV_ITEMS, type NavTab } from '@/lib/routes';
 
 export type { NavTab };
@@ -121,6 +122,11 @@ export function Shell({
             : 'pt-[max(20px,env(safe-area-inset-top))] px-[18px] pb-[calc(108px+env(safe-area-inset-bottom))] min-[900px]:ml-[232px] min-[900px]:pt-10 min-[900px]:px-12 min-[900px]:pb-16'
         }
       >
+        {showTestData && (
+          <p className="mx-auto mb-4 max-w-[900px] rounded-lg border border-line bg-soft px-3 py-2 text-sm text-ink">
+            <strong>Test data</strong> · Home, Journal, and Ideas preview. Saved test data resets when the dev server stops.
+          </p>
+        )}
         {children}
       </main>
       <Toast message={navToast} />

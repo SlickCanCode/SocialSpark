@@ -12,6 +12,7 @@ export const APP_ROUTES = {
   signup: '/signup',
   authCallback: '/auth/callback',
   dashboard: '/dashboard',
+  ideas: '/ideas',
   journal: '/journal',
   brainstorm: '/brainstorm',
 } as const;
@@ -27,7 +28,7 @@ export interface NavItemConfig {
 
 export const NAV_ITEMS: readonly NavItemConfig[] = [
   { label: 'Home', href: APP_ROUTES.dashboard, icon: 'home', ready: true },
-  { label: 'Ideas', href: '/ideas', icon: 'bulb', ready: false },
+  { label: 'Ideas', href: APP_ROUTES.ideas, icon: 'bulb', ready: true },
   { label: 'Journal', href: APP_ROUTES.journal, icon: 'book', ready: true },
   {
     label: 'Brainstorm',

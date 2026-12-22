@@ -8,11 +8,14 @@
     on 401 (deduplicated across concurrent requests).
 */
 
-export const BACKEND_ORIGIN =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '') ||
+import { showTestData } from '@/lib/dev-mode';
+
+export const BACKEND_ORIGIN = showTestData
+  ? ''
+  : process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '') ||
   'http://localhost:8080';
 
-export const API_BASE_URL = `${BACKEND_ORIGIN}/api/v1`;
+export const API_BASE_URL = showTestData ? '/api/dev-ui' : `${BACKEND_ORIGIN}/api/v1`;
 
 const DEFAULT_TIMEOUT_MS = 12_000;
 

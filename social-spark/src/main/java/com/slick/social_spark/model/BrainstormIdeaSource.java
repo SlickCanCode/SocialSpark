@@ -33,6 +33,12 @@ public class BrainstormIdeaSource {
     @Column(name = "brand_context_snapshot", columnDefinition = "text")
     private String brandContextSnapshot;
 
+    @Column(name = "title_snapshot", length = 200)
+    private String titleSnapshot;
+
+    @Column(name = "excerpt_snapshot", columnDefinition = "text")
+    private String excerptSnapshot;
+
     protected BrainstormIdeaSource() {}
 
     private BrainstormIdeaSource(BrainstormIdea idea, BrainstormIdeaSourceType sourceType,
@@ -57,6 +63,13 @@ public class BrainstormIdeaSource {
         return new BrainstormIdeaSource(idea, BrainstormIdeaSourceType.BRAND_CONTEXT, null, null, snapshot);
     }
 
+    public void setSnapshot(String title, String excerpt) {
+        this.titleSnapshot = title;
+        this.excerptSnapshot = excerpt;
+    }
+
+    public String getTitleSnapshot() { return titleSnapshot; }
+    public String getExcerptSnapshot() { return excerptSnapshot; }
     public UUID getId() { return id; }
     public BrainstormIdea getBrainstormIdea() { return brainstormIdea; }
     public BrainstormIdeaSourceType getSourceType() { return sourceType; }

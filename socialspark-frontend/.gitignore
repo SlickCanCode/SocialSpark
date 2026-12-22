@@ -1,3 +1,9 @@
 node_modules
 .next
 .env*.local
+
+# Cloudflare staging artifacts
+.open-next/
+.wrangler/
+.dev.vars
+.dev.vars.*
