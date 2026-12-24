@@ -112,7 +112,7 @@ export function Composer({ onSave, onClose, typing = false }: ComposerProps) {
           {lastTranscript && <p role="status" className="mb-3 text-sm text-mute">Transcript ready. Edit it before saving.</p>}
           <input
             aria-label="Title (optional)"
-            className="w-full rounded-lg border border-line bg-card p-3 font-serif text-xl text-ink"
+            className="w-full rounded-lg border border-line bg-card p-3 font-serif text-xl [--editable-font-size:var(--text-xl)] text-ink"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder="Title (optional)"
@@ -124,7 +124,7 @@ export function Composer({ onSave, onClose, typing = false }: ComposerProps) {
             value={body}
             onChange={(event) => setBody(event.target.value)}
             placeholder="What’s on your mind?"
-            className="mt-3 block min-h-48 w-full resize-y rounded-lg border border-line bg-card p-3 font-serif text-lg leading-relaxed text-ink"
+            className="mt-3 block min-h-48 w-full resize-y rounded-lg border border-line bg-card p-3 font-serif text-lg [--editable-font-size:var(--text-lg)] leading-relaxed text-ink"
           />
           {body.length > 30_000 && <p role="alert" className="mt-2 text-sm text-error">Shorten your entry to 30,000 characters before saving.</p>}
         </>

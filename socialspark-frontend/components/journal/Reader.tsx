@@ -109,7 +109,7 @@ export function Reader({
         <>
           <input
             aria-label="Title (optional)"
-            className="w-full font-serif font-medium text-[26px] leading-[1.2] tracking-[-0.02em] bg-transparent border-0 border-b border-line pt-1.5 pb-3 mt-2 text-ink outline-0 placeholder:text-mute"
+            className="w-full font-serif font-medium text-[26px] [--editable-font-size:26px] leading-[1.2] tracking-[-0.02em] bg-transparent border-0 border-b border-line pt-1.5 pb-3 mt-2 text-ink outline-0 placeholder:text-mute"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder="Title (optional)"
@@ -117,7 +117,7 @@ export function Reader({
           />
           <textarea
             aria-label="Journal entry body"
-            className="block w-full min-h-[220px] mt-4 font-serif font-normal text-[18px] leading-[1.7] bg-transparent border-0 resize-none text-ink outline-0 placeholder:text-mute [field-sizing:content]"
+            className="block w-full min-h-[220px] mt-4 font-serif font-normal text-[18px] [--editable-font-size:18px] leading-[1.7] bg-transparent border-0 resize-none text-ink outline-0 placeholder:text-mute [field-sizing:content]"
             maxLength={30000}
             value={body}
             onChange={(event) => setBody(event.target.value)}

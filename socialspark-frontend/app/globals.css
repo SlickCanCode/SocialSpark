@@ -99,6 +99,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* iOS zooms when a focused field is under 16px. Keep the minimum on touchscreens. */
+@media (pointer: coarse) {
+  :is(
+    input:not([type]),
+    input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="tel"], [type="url"], [type="number"]),
+    textarea,
+    [contenteditable=""],
+    [contenteditable="true"],
+    [contenteditable="plaintext-only"]
+  ) {
+    font-size: max(16px, var(--editable-font-size, 1em));
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
