@@ -33,7 +33,7 @@ Set credentials in the environment of your backend terminal or IDE run configura
 
 | Variable | Purpose |
 | --- | --- |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth client configuration. For local sign-in, register `http://localhost:8080/login/oauth2/code/google` as the redirect URI in your OAuth client. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional Google OAuth client configuration. Set both values to enable Google sign-in. For local sign-in, register `http://localhost:8080/login/oauth2/code/google` as the redirect URI in your OAuth client. |
 | `GROQ_API_KEY` | Server-side credential for Journal voice transcription and the default Groq Ideas route. |
 
 Run `npm run dev:full` from `socialspark-frontend` once those settings are available. To start the backend separately, use one of the commands below.

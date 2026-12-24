@@ -12,6 +12,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
@@ -26,7 +27,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableWebSecurity
 public class SecurityConfiguration {
     private static final RequestMatcher SESSION_ENDPOINTS = new OrRequestMatcher(
-            Arrays.stream(new String[]{"/register", "/login", "/refresh", "/logout", "/csrf"})
+            Arrays.stream(new String[]{"/register", "/login", "/refresh", "/logout", "/csrf", "/providers"})
                     .<RequestMatcher>map(path -> PathPatternRequestMatcher.withDefaults().matcher("/api/v1/auth" + path))
                     .toList());
     @Bean
@@ -60,6 +61,7 @@ public class SecurityConfiguration {
     SecurityFilterChain securityFilterChain(HttpSecurity http, BearerTokenResolver bearerTokenResolver,
             ApiSecurityHandlers handlers, GoogleBrandUserService googleUsers, GoogleLoginSuccessHandler googleSuccess,
             HttpCookieOAuth2AuthorizationRequestRepository oauth2AuthorizationRequestRepository,
+            ClientRegistrationRepository registrations,
             @Value("${socialspark.cookie.secure}") boolean secureCookie,
             @Value("${socialspark.cookie.same-site}") String sameSite,
             @Value("${socialspark.frontend-url}") String frontendUrl,
@@ -82,12 +84,15 @@ public class SecurityConfiguration {
                 })
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(handlers).accessDeniedHandler(handlers))
                 .oauth2ResourceServer(resource -> resource.jwt(Customizer.withDefaults()).bearerTokenResolver(bearerTokenResolver))
-                .oauth2Login(login -> login
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        if (registrations.findByRegistrationId("google") != null) {
+            http.oauth2Login(login -> login
+                        .clientRegistrationRepository(registrations)
                         .authorizationEndpoint(endpoint -> endpoint.authorizationRequestRepository(oauth2AuthorizationRequestRepository))
                         .userInfoEndpoint(info -> info.userService(googleUsers).oidcUserService(googleUsers::loadOidcUser))
                         .successHandler(googleSuccess)
-                        .failureHandler((request, response, exception) -> response.sendRedirect(frontendUrl + "/auth/callback?error=google")))
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+                        .failureHandler((request, response, exception) -> response.sendRedirect(frontendUrl + "/auth/callback?error=google")));
+        }
         return http.build();
     }
 

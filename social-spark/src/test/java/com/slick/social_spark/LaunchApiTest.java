@@ -22,7 +22,9 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 import tools.jackson.databind.ObjectMapper;
 
-@SpringBootTest(properties = "socialspark.groq.api-key=")
+@SpringBootTest(properties = {
+        "socialspark.groq.api-key=", "GOOGLE_CLIENT_ID=", "GOOGLE_CLIENT_SECRET="
+})
 @AutoConfigureMockMvc
 @ActiveProfiles("dev")
 class LaunchApiTest {
@@ -37,6 +39,10 @@ class LaunchApiTest {
     @Test
     void emailSessionRotatesRevokesAndSignsOut() throws Exception {
         mvc.perform(get(DASHBOARD)).andExpect(status().isUnauthorized());
+        mvc.perform(get(AUTH + "/providers")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.google").value(false));
+        mvc.perform(get("/oauth2/authorization/google")).andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.code").value("GOOGLE_SIGN_IN_UNAVAILABLE"));
         mvc.perform(post(AUTH + "/login").contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {"email":"test@example.com","password":"test-password-only-123"}

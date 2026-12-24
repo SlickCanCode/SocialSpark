@@ -51,6 +51,11 @@ export async function logoutAccount(): Promise<void> {
   }
 }
 
+export async function isGoogleSignInAvailable(): Promise<boolean> {
+  const providers = await apiRequest<{ google: boolean }>('/auth/providers', { skipAuthRefresh: true });
+  return providers.google;
+}
+
 export function getGoogleOAuthUrl(): string {
   return `${BACKEND_ORIGIN}/oauth2/authorization/google`;
 }

@@ -66,6 +66,8 @@ export async function mockUiResponse(request: Request, path: string): Promise<Re
   switch (route) {
     case 'GET brand':
       return json({ name: 'Demo Creator' });
+    case 'GET auth/providers':
+      return json({ google: false });
     case 'GET auth/csrf':
       return json({ token: 'local-preview' });
     case 'GET dashboard': {

@@ -4,6 +4,7 @@ import React, { useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import {
   getGoogleOAuthUrl,
+  isGoogleSignInAvailable,
   loginAccount,
   registerAccount,
 } from '@/lib/api/auth';
@@ -72,6 +73,7 @@ export function AuthForm({
     'brand' | 'email' | 'password' | null
   >(null);
   const [googleBusy, setGoogleBusy] = useState(false);
+  const [googleMessage, setGoogleMessage] = useState('');
   const [submitBusy, setSubmitBusy] = useState(false);
 
   const brandRef = useRef<HTMLInputElement>(null);
@@ -84,9 +86,19 @@ export function AuthForm({
     onSwitchMode(mode === 'login' ? 'signup' : 'login');
   };
 
-  const handleGoogleClick = () => {
+  const handleGoogleClick = async () => {
     setGoogleBusy(true);
-    window.location.assign(getGoogleOAuthUrl());
+    setGoogleMessage('');
+    try {
+      if (await isGoogleSignInAvailable()) {
+        window.location.assign(getGoogleOAuthUrl());
+        return;
+      }
+      setGoogleMessage('Google sign-in is unavailable. Continue with email.');
+    } catch {
+      setGoogleMessage('Could not connect to Google sign-in. Try again or continue with email.');
+    }
+    setGoogleBusy(false);
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -172,7 +184,7 @@ export function AuthForm({
           variant="outline"
           type="button"
           loading={googleBusy}
-          onClick={handleGoogleClick}
+          onClick={() => void handleGoogleClick()}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -194,6 +206,7 @@ export function AuthForm({
           </svg>
           <span>{copy.googleLabel}</span>
         </Button>
+        <p role="status" className="text-mute text-sm">{googleMessage}</p>
 
         <div className="flex items-center gap-3 text-mute text-[13px] my-5 before:content-[''] before:flex-1 before:h-px before:bg-line after:content-[''] after:flex-1 after:h-px after:bg-line">
           or
